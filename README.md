@@ -1,4 +1,4 @@
-Device Info Monitor — BY VELUNBRA
+Device Info Monitor — BY VELLUNBRA
 
 A passive Android device identification monitor for LSPosed.
 
@@ -77,7 +77,7 @@ Project information
 
 - Project: Device Info Monitor
 - Version: 2.0
-- Author: VELUNBRA
+- Author: VELLUNBRA
 - Platform: Android
 - Framework: LSPosed
 - Category: Android Diagnostics / Device Identification
