@@ -1,23 +1,26 @@
 Device Info Monitor — BY VELLUNBRA
 
-A passive Android device identification monitor for LSPosed.
+Android Device Spoof Tester · Per-App Spoof Checker · Device Identifier Monitor · LSPosed
 
-Device Info Monitor is an Android diagnostic module designed to help users understand which device identification information is available to an application and which selected Java API calls are observed at runtime.
+Device Info Monitor is a passive Android diagnostic module for LSPosed that helps users inspect and test device identification information exposed to individual applications.
 
-Features
+It can be used as an Android device spoof checker to help verify whether selected spoofed device identifiers are reflected in the target application's process and to observe selected Java API calls at runtime.
 
-- Android ID monitoring.
-- Android SystemProperties monitoring.
-- Device identification through Android Build fields.
-- Telephony identifier API monitoring.
-- Build serial API monitoring.
-- Runtime event history with timestamps.
-- Compact floating diagnostic panel.
-- LSPosed application scope support.
+Main Features
 
-Monitored information
+- Per-app device spoof testing: inspect device identification information from a specific application's process.
+- Android ID monitoring: observe selected Android ID API calls.
+- SystemProperties monitoring: inspect selected Android system properties.
+- Build information monitoring: view device model, manufacturer, brand, device name and fingerprint.
+- Telephony identifier monitoring: observe selected TelephonyManager API calls.
+- Serial number monitoring: observe Build serial API calls.
+- Runtime event history: view observed calls and timestamps.
+- Compact floating panel: diagnostic information displayed over the target application.
+- LSPosed scope support: choose which applications are monitored.
 
-Device properties
+What Can Be Checked?
+
+Device identification information
 
 - "Build.MODEL"
 - "Build.MANUFACTURER"
@@ -25,6 +28,10 @@ Device properties
 - "Build.DEVICE"
 - "Build.FINGERPRINT"
 - "Build.SUPPORTED_ABIS"
+- Selected Android system properties
+- Android ID
+- Selected telephony identifiers
+- Device serial number
 
 Observed Java API calls
 
@@ -42,54 +49,60 @@ Observed Java API calls
 - "TelephonyManager.getLine1Number"
 - "Build.getSerial"
 
-Requirements
+How It Helps With Spoof Testing
 
-- Android device.
-- LSPosed framework.
-- Device Info Monitor APK.
+Device Info Monitor helps investigate questions such as:
+
+- Does the target application see the expected device model?
+- Are selected Build properties showing the spoofed values?
+- What Android ID is available to the target process?
+- Which monitored Java APIs are being called?
+- Are selected device identifiers being returned with unexpected values?
+
+The module does not modify or spoof device identifiers. It is designed for passive inspection and per-application diagnostics.
 
 Installation
 
-1. Install the APK.
-2. Enable Device Info Monitor in LSPosed.
+1. Install the Device Info Monitor APK.
+2. Enable the module in LSPosed.
 3. Add the target application to the module scope.
 4. Force-stop the target application.
-5. Open the application again.
-6. The diagnostic panel should appear.
+5. Open the target application again.
+6. Inspect the floating diagnostic panel.
 
-Important limitations
+Requirements
 
-Device Info Monitor is a passive diagnostic tool.
+- Android device
+- LSPosed framework
+- Device Info Monitor APK
 
-It only observes selected Java API calls instrumented by the module. It does not guarantee detection of every device information access.
+Important Limitations
 
-Native JNI/C++ calls, direct file access and APIs not covered by the hooks may not be detected.
+Device Info Monitor is a diagnostic tool, not a universal spoof detection or verification system.
 
-Information displayed as available in the application process does not necessarily mean that the application queried it.
+It observes only selected Java API calls covered by its hooks. Native JNI/C++ calls, direct file access and unsupported APIs may not appear.
 
-An observed API call does not prove that the returned information was used by the application.
+Values displayed as available in the target process do not necessarily mean the application queried them. An observed API call also does not prove that the application used the returned value.
+
+Therefore, the module can help evaluate spoofing behavior, but cannot guarantee that every identifier has been successfully spoofed or that an application sees no other identifying information.
 
 Privacy
 
-Device identifiers may be sensitive information. Do not share diagnostic logs containing personal device identifiers publicly.
+Device identifiers can contain sensitive information. Avoid publishing diagnostic logs containing personal identifiers.
 
-Project information
+Project Information
 
 - Project: Device Info Monitor
 - Version: 2.0
 - Author: VELLUNBRA
 - Platform: Android
 - Framework: LSPosed
-- Category: Android Diagnostics / Device Identification
+- Category: Android Diagnostics / Device Spoof Testing / Privacy
 
-Português
+Search Keywords
 
-O Device Info Monitor é um módulo de diagnóstico passivo para Android e LSPosed.
-
-Ele permite visualizar informações de identificação do dispositivo disponíveis no processo de um aplicativo e registrar chamadas Java selecionadas relacionadas a identificadores do dispositivo.
-
-O objetivo é facilitar testes, diagnósticos e análises de privacidade no Android.
+Android Spoof Tester, Android Spoof Checker, Device Spoof Test, Per-App Spoof Checker, Device Identifier Checker, Android Device ID Monitor, LSPosed Module, Android Build Properties, Android ID Checker, Device Fingerprint Checker, Android Privacy Diagnostics.
 
 ---
 
-BY VELUNBRA
+BY VELLUNBRA
